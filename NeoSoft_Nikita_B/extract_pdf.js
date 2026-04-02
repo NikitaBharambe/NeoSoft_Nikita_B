@@ -1,1 +1,0 @@
-const fs=require('fs'); const pdf=require('pdf-parse'); const buffer=fs.readFileSync('NeoSOFT_MachineAssignment_Exp4_7_V1.1 (1).pdf'); pdf(buffer).then(d=>console.log(d.text)).catch(e=>{console.error('ERR',e); process.exit(1);});
