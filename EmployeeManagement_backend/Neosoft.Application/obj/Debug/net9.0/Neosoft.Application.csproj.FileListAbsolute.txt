@@ -1,0 +1,17 @@
+C:\Users\User\OneDrive\Desktop\NeoSoft_Nikita_B\EmployeeManagement_backend\Neosoft.Application\obj\Debug\net9.0\Neosoft.Application.csproj.AssemblyReference.cache
+C:\Users\User\OneDrive\Desktop\NeoSoft_Nikita_B\EmployeeManagement_backend\Neosoft.Application\obj\Debug\net9.0\Neosoft.Application.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\User\OneDrive\Desktop\NeoSoft_Nikita_B\EmployeeManagement_backend\Neosoft.Application\obj\Debug\net9.0\Neosoft.Application.AssemblyInfoInputs.cache
+C:\Users\User\OneDrive\Desktop\NeoSoft_Nikita_B\EmployeeManagement_backend\Neosoft.Application\obj\Debug\net9.0\Neosoft.Application.AssemblyInfo.cs
+C:\Users\User\OneDrive\Desktop\NeoSoft_Nikita_B\EmployeeManagement_backend\Neosoft.Application\obj\Debug\net9.0\Neosoft.Application.csproj.CoreCompileInputs.cache
+C:\Users\User\OneDrive\Desktop\NeoSoft_Nikita_B\EmployeeManagement_backend\Neosoft.Application\bin\Debug\net9.0\Neosoft.Application.deps.json
+C:\Users\User\OneDrive\Desktop\NeoSoft_Nikita_B\EmployeeManagement_backend\Neosoft.Application\bin\Debug\net9.0\Neosoft.Application.dll
+C:\Users\User\OneDrive\Desktop\NeoSoft_Nikita_B\EmployeeManagement_backend\Neosoft.Application\bin\Debug\net9.0\Neosoft.Application.pdb
+C:\Users\User\OneDrive\Desktop\NeoSoft_Nikita_B\EmployeeManagement_backend\Neosoft.Application\bin\Debug\net9.0\Neosoft.DataAccess.dll
+C:\Users\User\OneDrive\Desktop\NeoSoft_Nikita_B\EmployeeManagement_backend\Neosoft.Application\bin\Debug\net9.0\Neosoft.Entities.dll
+C:\Users\User\OneDrive\Desktop\NeoSoft_Nikita_B\EmployeeManagement_backend\Neosoft.Application\bin\Debug\net9.0\Neosoft.DataAccess.pdb
+C:\Users\User\OneDrive\Desktop\NeoSoft_Nikita_B\EmployeeManagement_backend\Neosoft.Application\bin\Debug\net9.0\Neosoft.Entities.pdb
+C:\Users\User\OneDrive\Desktop\NeoSoft_Nikita_B\EmployeeManagement_backend\Neosoft.Application\obj\Debug\net9.0\Neosoft..0A51D475.Up2Date
+C:\Users\User\OneDrive\Desktop\NeoSoft_Nikita_B\EmployeeManagement_backend\Neosoft.Application\obj\Debug\net9.0\Neosoft.Application.dll
+C:\Users\User\OneDrive\Desktop\NeoSoft_Nikita_B\EmployeeManagement_backend\Neosoft.Application\obj\Debug\net9.0\refint\Neosoft.Application.dll
+C:\Users\User\OneDrive\Desktop\NeoSoft_Nikita_B\EmployeeManagement_backend\Neosoft.Application\obj\Debug\net9.0\Neosoft.Application.pdb
+C:\Users\User\OneDrive\Desktop\NeoSoft_Nikita_B\EmployeeManagement_backend\Neosoft.Application\obj\Debug\net9.0\ref\Neosoft.Application.dll

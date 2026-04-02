@@ -1,0 +1,215 @@
+<div class="modal-backdrop-custom">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content shadow-lg rounded-3">
+
+      <!-- HEADER -->
+      <div class="modal-header bg-primary text-white">
+        <h5 class="modal-title">
+          {{ employee?.row_Id ? 'Edit Employee' : 'Add Employee ' }}
+        </h5>
+        <button type="button" class="btn-close btn-close-white" (click)="onClose()"></button>
+      </div>
+
+      <!-- BODY -->
+      <div class="modal-body">
+
+        <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+
+          <div class="row">
+            <div class="col-12 mb-3" *ngIf="submitted && form.invalid">
+              <div class="alert alert-danger py-2 mb-0">
+                Please complete all required fields before saving.
+              </div>
+            </div>
+
+            <div class="col-12 mb-3" *ngIf="serverErrorMessage">
+              <div class="alert alert-danger py-2 mb-0">
+                {{ serverErrorMessage }}
+              </div>
+            </div>
+
+            <!-- First Name -->
+            <div class="col-md-6 mb-3">
+              <label class="form-label">First Name *</label>
+              <input type="text" class="form-control"
+                     formControlName="firstName"
+                     [class.is-invalid]="isFieldInvalid('firstName')" />
+              <div class="invalid-feedback" *ngIf="isFieldInvalid('firstName')">
+                {{ getFieldError('firstName') }}
+              </div>
+            </div>
+
+            <!-- Email -->
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Email *</label>
+              <input type="email" class="form-control"
+                     formControlName="emailAddress"
+                     [class.is-invalid]="isFieldInvalid('emailAddress')" />
+              <div class="invalid-feedback" *ngIf="isFieldInvalid('emailAddress')">
+                {{ getFieldError('emailAddress') }}
+              </div>
+            </div>
+
+            <!-- Mobile -->
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Mobile *</label>
+              <input type="text" class="form-control"
+                     formControlName="mobileNumber"
+                     [class.is-invalid]="isFieldInvalid('mobileNumber')" />
+              <div class="invalid-feedback" *ngIf="isFieldInvalid('mobileNumber')">
+                {{ getFieldError('mobileNumber') }}
+              </div>
+            </div>
+
+            <!-- PAN -->
+            <div class="col-md-6 mb-3">
+              <label class="form-label">PAN *</label>
+              <input type="text" class="form-control"
+                     formControlName="panNumber"
+                     [class.is-invalid]="isFieldInvalid('panNumber')" />
+              <div class="invalid-feedback" *ngIf="isFieldInvalid('panNumber')">
+                {{ getFieldError('panNumber') }}
+              </div>
+            </div>
+
+            <!-- Passport -->
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Passport *</label>
+              <input type="text" class="form-control"
+                     formControlName="passportNumber"
+                     [class.is-invalid]="isFieldInvalid('passportNumber')" />
+              <div class="invalid-feedback" *ngIf="isFieldInvalid('passportNumber')">
+                {{ getFieldError('passportNumber') }}
+              </div>
+            </div>
+
+            <!-- Profile Image -->
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Profile Image</label>
+              <input type="file" class="form-control" accept="image/*" (change)="onFileSelected($event)" />
+              <div class="mt-2 profile-preview" *ngIf="imagePreview">
+                <img [src]="imagePreview" class="rounded-circle" alt="Preview" />
+              </div>
+            </div>
+
+            <!-- Country -->
+            <div class="col-md-4 mb-3">
+              <label class="form-label">Country *</label>
+
+              <ng-select
+                class="w-100"
+                [items]="countries"
+                formControlName="countryId"
+                bindLabel="name"
+                bindValue="row_Id"
+                placeholder="Select Country"
+                (change)="onCountryChange($event)">
+              </ng-select>
+              <div class="invalid-feedback d-block" *ngIf="isFieldInvalid('countryId')">
+                {{ getFieldError('countryId') }}
+              </div>
+            </div>
+
+            <!-- State -->
+            <div class="col-md-4 mb-3">
+              <label class="form-label">State *</label>
+
+              <ng-select
+                class="w-100"
+                [items]="states"
+                formControlName="stateId"
+                bindLabel="name"
+                bindValue="row_Id"
+                [disabled]="!f['countryId'].value"
+                (change)="onStateChange($event)">
+              </ng-select>
+              <div class="invalid-feedback d-block" *ngIf="isFieldInvalid('stateId')">
+                {{ getFieldError('stateId') || getStateErrorMessage() }}
+              </div>
+            </div>
+
+            <!-- City -->
+            <div class="col-md-4 mb-3">
+              <label class="form-label">City *</label>
+
+              <ng-select
+                class="w-100"
+                [items]="cities"
+                formControlName="cityId"
+                bindLabel="name"
+                bindValue="row_Id"
+                [disabled]="!f['stateId'].value">
+              </ng-select>
+              <div class="invalid-feedback d-block" *ngIf="isFieldInvalid('cityId')">
+                {{ getFieldError('cityId') || getCityErrorMessage() }}
+              </div>
+            </div>
+
+            <!-- DOB -->
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Date of Birth *</label>
+              <input type="date" class="form-control"
+                     formControlName="dateOfBirth"
+                     [class.is-invalid]="isFieldInvalid('dateOfBirth')" />
+              <div class="invalid-feedback" *ngIf="isFieldInvalid('dateOfBirth')">
+                {{ getFieldError('dateOfBirth') }}
+              </div>
+            </div>
+
+            <!-- Date of Joining -->
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Date of Joining</label>
+              <input type="date" class="form-control" formControlName="dateOfJoinee" [class.is-invalid]="isFieldInvalid('dateOfJoinee')" />
+              <div class="invalid-feedback" *ngIf="isFieldInvalid('dateOfJoinee')">
+                {{ getFieldError('dateOfJoinee') }}
+              </div>
+            </div>
+
+            <!-- Gender -->
+            <div class="col-md-6 mb-3">
+              <label class="form-label d-block">Gender *</label>
+
+              <div class="form-check form-check-inline">
+                <input class="form-check-input"
+                       type="radio"
+                       formControlName="gender"
+                       [value]="1" />
+                <label class="form-check-label">Male</label>
+              </div>
+
+              <div class="form-check form-check-inline">
+                <input class="form-check-input"
+                       type="radio"
+                       formControlName="gender"
+                       [value]="2" />
+                <label class="form-check-label">Female</label>
+              </div>
+            </div>
+
+            <!-- Active -->
+            <div class="col-md-12 mb-3">
+              <div class="form-check">
+                <input type="checkbox"
+                       class="form-check-input"
+                       formControlName="isActive" />
+                <label class="form-check-label">Active</label>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- FOOTER -->
+          <div class="d-flex justify-content-end gap-2 mt-3">
+            <button type="button" class="btn btn-primary" (click)="onSubmit()">
+              Save
+            </button>
+            <button type="button" class="btn btn-secondary" (click)="onClose()">
+              Cancel
+            </button>
+          </div>
+
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
